@@ -1,0 +1,28 @@
+# Template - jetson/kiosk_on.sh fills in __USER__, __HOME__ and __DIR__ and installs it.
+[Unit]
+Description=Be More Agent robot (kiosk)
+After=systemd-user-sessions.service network-online.target ollama.service sound.target
+Wants=network-online.target ollama.service
+Conflicts=getty@tty7.service
+
+[Service]
+Type=simple
+User=__USER__
+SupplementaryGroups=audio video render input
+WorkingDirectory=__DIR__
+Environment=HOME=__HOME__
+PAMName=login
+TTYPath=/dev/tty7
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/bin/xinit __DIR__/jetson/kiosk_session.sh -- :0 vt7 -nolisten tcp -nocursor -keeptty
+# Crashes restart the robot after 5 s. A parent quitting (Ctrl+Shift+Q) gets a terminal instead -
+# see kiosk_session.sh.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

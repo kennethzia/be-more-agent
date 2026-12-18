@@ -1,0 +1,3 @@
+-r requirements.txt
+# Webcam capture (the Pi uses rpicam-still instead)
+opencv-python

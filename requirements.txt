@@ -1,0 +1,15 @@
+sounddevice
+numpy
+scipy
+openwakeword
+onnxruntime
+ollama
+ddgs
+# Internet radio stream decoding (bundles FFmpeg; wheels for Windows + Pi aarch64)
+av
+Pillow
+# Recognising who's talking (profiles.py); model: voices/wespeaker_en_voxceleb_resnet34.onnx
+sherpa-onnx
+# Family calendar (family_calendar.py): reads Google Calendar's secret iCal address
+icalendar
+recurring-ical-events
